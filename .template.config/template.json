@@ -5,10 +5,10 @@
   "name": "My Web API with EF Core Starter",
   "identity": "Project.WebApiEfStarter",
   "shortName": "webapi-starter",
-  "sourceName": "MyApi",
+  "sourceName": "WebapiStarter",
+  "preferNameDirectory": true,
   "tags": {
     "language": "C#",
     "type": "project"
-  },
-  "preferNameDirectory": true
-} 
+  }
+}
