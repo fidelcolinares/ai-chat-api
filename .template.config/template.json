@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Fidel Colinares Jr.",
+  "classifications": [ "Web", "API", "EF Core" ],
+  "name": "My Web API with EF Core Starter",
+  "identity": "Project.WebApiEfStarter",
+  "shortName": "webapi-starter",
+  "sourceName": "MyApi",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "preferNameDirectory": true
+} 
