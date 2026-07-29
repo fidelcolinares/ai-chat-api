@@ -10,5 +10,50 @@
   "tags": {
     "language": "C#",
     "type": "project"
-  }
+  },
+  "symbols": {
+    "auth": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Include Identity and JWT authentication"
+    },
+    "HttpPortGenerated": {
+      "type": "generated",
+      "generator": "port",
+      "replaces": "7225"
+    },
+    "HttpsPortGenerated": {
+      "type": "generated",
+      "generator": "port",
+      "replaces": "5134"
+    }
+  },
+  "sources": [
+    {
+      "source": "./",
+      "target": "./",
+      "exclude": [
+        ".template.config/**"
+      ],
+      "modifiers": [
+
+        {
+          "condition": "(!auth)",
+          "exclude": [
+            "Models/ApplicationUser.cs",
+            "Models/RefreshToken.cs",
+            "DTOs/LoginDto.cs",
+            "DTOs/RegisterDto.cs",
+            "DTOs/RefreshRequest.cs",
+            "Response/LoginResponse.cs",
+            "Response/MeResponse.cs",
+            "Response/TokenResponse.cs",
+            "Services/JwtTokenService.cs",
+            "Controllers/AuthController.cs"
+          ]
+        },
+      ]
+    }
+  ]
 }
