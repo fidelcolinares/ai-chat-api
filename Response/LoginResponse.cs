@@ -1,4 +1,4 @@
-﻿namespace WebapiStarter.Response
+﻿namespace MiniCRM.Server.Response
 {
     public class LoginResponse
     {

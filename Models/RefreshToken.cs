@@ -1,4 +1,4 @@
-﻿namespace WebapiStarter.Models
+﻿namespace MiniBot.Api.Models
 {
     public class RefreshToken
     {
@@ -10,7 +10,7 @@
 
         public bool IsRevoked { get; set; }
 
-        public string UserId { get; set; } = null!;
-        public ApplicationUser User { get; set; } = null!;
+        public int UserId { get; set; }
+        public User User { get; set; } = null!;
     }
 }

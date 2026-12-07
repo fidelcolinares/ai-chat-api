@@ -1,4 +1,4 @@
-﻿namespace WebapiStarter.Response
+﻿namespace MiniBot.Api.Response
 {
     public class TokenResponse
     {

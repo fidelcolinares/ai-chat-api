@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebapiStarter.DTOs
+namespace MiniCRM.Server.DTOs
 {
     public class LoginDto
     {

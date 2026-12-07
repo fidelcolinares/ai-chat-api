@@ -1,6 +1,6 @@
-﻿namespace WebapiStarter.DTOs
+﻿namespace MiniBot.Api.DTOs
 {
-    public class RefreshRequest
+    public class RefreshTokenDto
     {
         public required string RefreshToken { get; set; }
     }

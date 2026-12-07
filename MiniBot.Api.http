@@ -1,0 +1,6 @@
+@MiniBot.Api_HostAddress = http://localhost:35968
+
+GET {{MiniBot.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

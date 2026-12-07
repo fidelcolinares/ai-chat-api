@@ -1,46 +1,30 @@
-#if (auth)
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-#endif
-using WebapiStarter.Models;
-using WebapiStarter.Services;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using MiniBot.Api.Data;
+using MiniBot.Api.OpenApi;
+using MiniBot.Api.Services;
 using Scalar.AspNetCore;
-using WebapiStarter.Data;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+});
+builder.Services.AddScoped<ChatService>();
+builder.Services.AddScoped<IJwtService, JwtService>();
 
+var connectionString = builder.Configuration
+    .GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "Database connection string 'DefaultConnection' is missing.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")).UseSnakeCaseNamingConvention());
-
-#if (auth)
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
-{
-    options.User.RequireUniqueEmail = true;
-    options.Password.RequiredLength = 12;
-    options.Password.RequireLowercase = true;
-    options.Password.RequireUppercase = true;
-    options.Password.RequireDigit = true;
-    options.Password.RequireNonAlphanumeric = true; // special character
-    options.Password.RequiredUniqueChars = 1;
-
-})
-.AddEntityFrameworkStores<ApplicationDbContext>()
-.AddSignInManager()
-.AddDefaultTokenProviders();
-
-builder.Services.AddScoped<JwtTokenService>();
-
-var key = builder.Configuration["Jwt:SecretKey"] ?? throw new InvalidOperationException("Jwt:SecretKey is missing");
+    options.UseNpgsql(connectionString)
+           .UseSnakeCaseNamingConvention());
 
 builder.Services
     .AddAuthentication(options =>
@@ -53,6 +37,7 @@ builder.Services
     })
     .AddJwtBearer(options =>
     {
+        options.MapInboundClaims = false;
         options.TokenValidationParameters =
             new TokenValidationParameters
             {
@@ -70,39 +55,37 @@ builder.Services
                 IssuerSigningKey =
                     new SymmetricSecurityKey(
                         Encoding.UTF8.GetBytes(
-                            builder.Configuration["Jwt:SecretKey"]!))
+                            builder.Configuration["Jwt:Key"]!))
             };
     });
-builder.Services.AddAuthorization();
-#endif
 
-// CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
-        policy.AllowAnyOrigin()
-                .AllowAnyMethod()
-                .AllowAnyHeader()
-    );
+    options.AddPolicy("AllowFrontend", policy =>
+        policy.WithOrigins("http://localhost:8178")  // exact Vite origin
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials());                 // required for cookies
 });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.MapScalarApiReference(options =>
+    {
+        options
+            .AddDocument("v1", "MiniBot API", "/openapi/v1.json")
+            .AddPreferredSecuritySchemes("Bearer");
+    });
 }
 
 app.UseHttpsRedirection();
-
-#if (auth)
-app.UseCors("AllowAll");
-app.UseAuthentication();
+app.UseRouting();
+app.UseCors("AllowFrontend");
+app.UseAuthentication();   // once you add auth
 app.UseAuthorization();
-#endif
-
 app.MapControllers();
 
 app.Run();

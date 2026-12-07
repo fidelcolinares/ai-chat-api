@@ -4,14 +4,19 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>cdb67b4d-1686-4064-bada-8b4d8ded63e7</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include=".template.config\template.json" />
+    <Compile Remove=".template.config\**" />
+    <Content Remove=".template.config\**" />
+    <EmbeddedResource Remove=".template.config\**" />
+    <None Remove=".template.config\**" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.10" />
     
     
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
@@ -27,13 +32,17 @@
 		<PrivateAssets>all</PrivateAssets>
 		<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	</PackageReference>
+	<PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
+	<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
+	<PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
+	<PackageReference Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
+	<PackageReference Include="Microsoft.ML.Tokenizers.Data.O200kBase" Version="3.0.0" />
+	<PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
 	<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+	<PackageReference Include="OpenAI" Version="2.15.0" />
 	<PackageReference Include="Scalar.AspNetCore" Version="2.16.16" />
-</ItemGroup>
-
-
-<ItemGroup Condition="'$(auth)' == 'true'">
-	<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.10" />
+	<PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
 </ItemGroup>
 
 </Project>
