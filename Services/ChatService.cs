@@ -51,8 +51,6 @@ namespace MiniBot.Api.Services
                 throw new ChatException(
                     "You don't have an active plan. Please subscribe to continue.");
 
-            //var conversationExists = await _context.Conversations
-            //    .AnyAsync(c => c.Id == dto.ConversationId && c.UserId == userId);
             int conversationId;
 
             if (dto.ConversationId == null || dto.ConversationId == 0)
